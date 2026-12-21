@@ -208,6 +208,29 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# SUBMAN confidential inputs and local QC outputs
+*.pdf
+*.docx
+*.docm
+*.dotx
+*.dotm
+*.xlsx
+*.xlsm
+*.pptx
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.jsonl
+.subman-local.*
+local_config.json
+evidence/
+output/
+runs/
+artifacts/
+reports/
+
 # Ruff stuff:
 .ruff_cache/
 

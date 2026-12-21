@@ -1,0 +1,8 @@
+{
+  "processing_folder": "SET_WITH_SUBMAN_QUESTION_ROOT_ENVIRONMENT_VARIABLE",
+  "evidence_folder_name": "automation_work",
+  "include_extensions": [".pdf", ".docx", ".doc"],
+  "exclude_name_fragments": ["comments", "checklist", "template"],
+  "rename_sources": false
+}
+
