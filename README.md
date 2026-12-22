@@ -16,6 +16,8 @@ The review is based on the following internal documents:
 
 These documents must be treated as the primary source of review requirements, including applicable CRO-specific exceptions.
 
+The reference documents remain in approved local or corporate storage and are not part of this public source repository. Configure their locations locally; do not copy document contents, reports, generated findings or review evidence into GitHub.
+
 ## Review Scope
 
 ### 1. PDF Properties and Technical Compliance
@@ -312,3 +314,9 @@ Establish a reusable, reliable and scalable AI-supported technical QC workflow t
 - Generates standardised CRO comments.
 - Supports regulatory submission readiness.
 - Enables continuous improvement of technical review capabilities within Non-Clinical Submission Management.
+
+## Initial PowerShell indexer
+
+The first PowerShell indexing module reads loose PDF files from the configured processing folder and writes its JSON catalog beneath `automation_work/indexes`. It does not rename, copy or alter source PDFs.
+
+This module requires Poppler's `pdfinfo` and `pdftotext` executables. They can be discovered on `PATH` or supplied using `SUBMAN_PDFINFO_PATH` and `SUBMAN_PDFTOTEXT_PATH`. If either executable is unavailable, the command stops and writes no catalog. The existing Codex indexing workflow uses a different bundled runtime; this PowerShell module does not currently reuse that runtime.

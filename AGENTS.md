@@ -56,11 +56,7 @@ Record the version or SHA-256 hash of all reference documents used during each r
 
 ## 4. Local Processing Environment
 
-The default local processing folder is:
-
-`C:\Users\TASN\H. Lundbeck A S\GWS NCSR Academics - Question`
-
-The processing folder must be configurable without modifying the source code.
+Configure the local processing folder through the `SUBMAN_QUESTION_ROOT` environment variable.
 
 Only inspect loose files located directly within the processing folder.
 
@@ -86,7 +82,7 @@ The workflow must run within an approved local or corporate execution environmen
 
 ## 5. Modular Software Architecture
 
-Implement the workflow as independent, reusable Python modules.
+Implement the executable workflow as independent, reusable PowerShell modules (`.psm1`).
 
 Do not implement the complete workflow as one large script or one long AI prompt.
 
@@ -101,7 +97,7 @@ Each module must:
 - Be independently executable or testable.
 - Avoid modifying source document contents.
 
-Use a central orchestrator, run_daily.py, to execute the modules in the required order.
+Use a central PowerShell orchestrator, `run_daily.ps1`, to execute modules in the required order.
 
 Use shared configuration files for checklist rules, CRO exceptions, processing paths and review settings.
 
@@ -1119,3 +1115,14 @@ A workflow run is complete only when:
 - The daily run summary has been produced.
 
 Never silently omit any mandatory review step.
+
+## 37. Implementation Language Decision (Current Project Override)
+
+PowerShell is the selected language for the active executable workflow. New workflow modules must not depend on Python. The original Python scaffold remains until an explicit migration removes it; do not treat it as an active workflow entry point.
+
+- Implement reusable workflow components as PowerShell modules (`.psm1`) with structured inputs and outputs.
+- Use `run_daily.ps1` as the orchestrator and Pester for automated tests.
+- Do not require Python to install or run the workflow.
+- PDF text and rendering dependencies must be declared, locally configurable and checked before processing. Missing dependencies must produce an explicit blocker, never a partial PASS.
+- Keep report processing local. GitHub stores source code and synthetic/anonymised tests only.
+- The first implementation stage is non-recursive file indexing and classification. It must not rename, copy, or modify reports.
